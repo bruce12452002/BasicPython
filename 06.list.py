@@ -208,3 +208,21 @@ from collections import deque
 queue = deque(["Eric", "John", "Michael"])
 queue.popleft()  # 如果只用 popleft 的話，為佇列的功能，先進先出
 print(queue)
+
+print("============ 生成器表達式 ============")
+result = []
+
+for ch in range(97, 102):
+
+    for r in chr(ch):
+        result.append(r)
+
+print(result)
+
+# 以上可簡化成
+print(list(r for ch in range(97, 102) for r in chr(ch))) # r 變數名稱要一樣，最左邊的 r 是結果
+print([chr(ch) for ch in range(97, 102)]) # ch 變數名稱要一樣
+
+# 例
+print([x * y for x in range(3) for y in range(3)])
+print([x * y for x in range(3) for y in range(3) if x * y % 2 == 0])
